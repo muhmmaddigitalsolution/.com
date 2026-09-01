@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Best Digital Marketing Agency in Pakistan | XAM Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#ef5d39;
+    --ink:#0f0f10;
+    --muted:#6b6b70;
+    --line:#ececec;
+    --bg:#ffffff;
+    --soft:#f7f7f7;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  ul{list-style:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  h1,h2,h3,h4{font-weight:700; line-height:1.15;}
+  section{padding:90px 0;}
+  @media(max-width:640px){ section{padding:56px 0;} .wrap{padding:0 18px;} }
+
+  /* ---- header ---- */
+  header{
+    position:sticky; top:0; z-index:60;
+    background:rgba(255,255,255,0.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{ display:flex; align-items:center; justify-content:space-between; padding:16px 0; }
+  .logo img{ height:38px; }
+  .navlinks{ display:flex; gap:34px; font-size:0.92rem; font-weight:500; }
+  .navlinks a{ transition:color .2s; }
+  .navlinks a:hover, .navlinks a.active{ color:var(--primary); }
+  .navcta{
+    background:var(--primary); color:#fff; padding:11px 22px; border-radius:30px;
+    font-size:0.88rem; font-weight:600;
+  }
+  .menutoggle{ display:none; background:none; border:none; font-size:1.5rem; cursor:pointer;}
+  @media(max-width:900px){ .navlinks{display:none;} .menutoggle{display:block;} }
+
+  /* ---- hero slider ---- */
+  .hero{ position:relative; overflow:hidden; }
+  .slides{ position:relative; height:520px; }
+  @media(max-width:640px){ .slides{ height:420px; } }
+  .slide{
+    position:absolute; inset:0; opacity:0; visibility:hidden;
+    transition:opacity .6s ease;
+    display:flex; align-items:center;
+  }
+  .slide.active{ opacity:1; visibility:visible; }
+  .slide .bgimg{
+    position:absolute; inset:0; z-index:0;
+  }
+  .slide .bgimg img{ width:100%; height:100%; object-fit:cover; filter:brightness(0.5); }
+  .slide-content{ position:relative; z-index:1; color:#fff; padding:0 8vw; max-width:560px; }
+  .slide-content h3{ font-size:1.1rem; font-weight:500; opacity:0.85; }
+  .slide-content h1{ font-size:clamp(2.4rem,6vw,4rem); margin-top:6px; }
+  .slide-btn{
+    display:inline-flex; align-items:center; gap:10px; margin-top:30px;
+    background:var(--primary); color:#fff; padding:14px 26px; border-radius:40px; font-weight:600; font-size:0.9rem;
+  }
+  .slide-nav{
+    position:absolute; bottom:22px; right:6vw; z-index:2; display:flex; gap:10px;
+  }
+  .slide-nav button{
+    width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,0.5);
+    background:transparent; color:#fff; cursor:pointer; font-size:1rem;
+  }
+  .slide-nav button:hover{ background:rgba(255,255,255,0.15); }
+  .slide-dots{ position:absolute; bottom:26px; left:8vw; z-index:2; display:flex; gap:8px;}
+  .slide-dots span{ width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.4); cursor:pointer;}
+  .slide-dots span.active{ background:#fff; }
+
+  /* ---- section head ---- */
+  .sec-eyebrow{ color:var(--primary); font-weight:600; font-size:0.92rem; letter-spacing:0.02em; }
+  .sec-title{ font-size:clamp(1.7rem,3.4vw,2.4rem); margin-top:8px; max-width:20ch;}
+  .sec-head{ text-align:center; max-width:640px; margin:0 auto 56px; }
+
+  /* ---- services ---- */
+  .services-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;}
+  .svc-card{ background:#fff; padding:36px 30px; transition:background .2s;}
+  .svc-card:hover{ background:var(--soft); }
+  .svc-card img{ width:44px; height:44px; }
+  .svc-card h4{ font-size:1.15rem; margin-top:20px; }
+  .svc-card p{ color:var(--muted); font-size:0.9rem; margin-top:10px; line-height:1.6; }
+  @media(max-width:820px){ .services-grid{grid-template-columns:1fr;} }
+
+  /* ---- projects ---- */
+  .project-card{
+    position:relative; border-radius:14px; overflow:hidden; max-width:480px; margin:0 auto;
+    border:1px solid var(--line);
+  }
+  .project-card img{ width:100%; aspect-ratio:1/1; object-fit:contain; background:var(--soft); }
+  .project-info{ padding:20px; }
+  .project-info h3{ font-size:1.2rem; }
+  .project-info .cat{ color:var(--primary); font-size:0.82rem; text-transform:uppercase; margin-top:4px; font-weight:600; }
+
+  /* ---- reviews ---- */
+  .review-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .review-card{ background:var(--soft); border-radius:14px; padding:30px; display:flex; flex-direction:column; justify-content:space-between; min-height:230px;}
+  .review-card p.q{ font-size:0.95rem; line-height:1.65; color:#2b2b2e; }
+  .review-meta{ margin-top:24px; }
+  .review-meta .name{ font-weight:700; font-size:0.92rem;}
+  .review-meta .role{ color:var(--muted); font-size:0.8rem; text-transform:uppercase; margin-top:2px;}
+  @media(max-width:900px){ .review-grid{grid-template-columns:1fr;} }
+
+  /* ---- pricing ---- */
+  .price-banner{ text-align:center; margin-bottom:50px; }
+  .price-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .price-card{ border:1px solid var(--line); border-radius:14px; padding:30px 24px; display:flex; flex-direction:column; }
+  .price-card.popular{ border-color:var(--primary); position:relative; box-shadow:0 8px 30px rgba(239,93,57,0.15);}
+  .badge{ position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:var(--primary); color:#fff; font-size:0.72rem; font-weight:700; padding:5px 14px; border-radius:20px; }
+  .price-card h4{ font-size:1.05rem; }
+  .price-card .was{ color:var(--muted); font-size:0.8rem; text-decoration:line-through; margin-top:10px;}
+  .price-card .now{ font-size:2rem; font-weight:800; margin-top:2px;}
+  .price-card .now span{ font-size:0.85rem; font-weight:500; color:var(--muted);}
+  .price-card ul{ margin-top:20px; display:flex; flex-direction:column; gap:10px; flex:1;}
+  .price-card ul li{ font-size:0.83rem; padding-left:20px; position:relative; color:#2b2b2e; line-height:1.4;}
+  .price-card ul li::before{ content:"✓"; position:absolute; left:0; color:var(--primary); font-weight:700; }
+  .price-card ul li.off{ color:#c6c6c6; }
+  .price-card ul li.off::before{ content:"✕"; color:#c6c6c6; }
+  .price-card .go{
+    margin-top:24px; text-align:center; padding:13px; border-radius:30px; background:var(--ink); color:#fff; font-size:0.86rem; font-weight:600;
+  }
+  .price-card.popular .go{ background:var(--primary); }
+  @media(max-width:980px){ .price-grid{grid-template-columns:1fr 1fr;} }
+  @media(max-width:560px){ .price-grid{grid-template-columns:1fr;} }
+
+  /* ---- news ---- */
+  .news-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  .news-card{ border:1px solid var(--line); border-radius:14px; padding:26px; }
+  .news-card h3{ font-size:1.08rem; line-height:1.4; }
+  .news-card p{ color:var(--muted); font-size:0.87rem; margin-top:12px; line-height:1.6;}
+  .news-card .more{ display:inline-block; margin-top:16px; color:var(--primary); font-weight:600; font-size:0.85rem; }
+  @media(max-width:900px){ .news-grid{grid-template-columns:1fr;} }
+
+  /* ---- cta ---- */
+  .cta-band{ background:var(--ink); color:#fff; text-align:center; }
+  .cta-band h1{ font-size:clamp(2rem,5vw,3.2rem); }
+  .cta-band .btn{ display:inline-block; margin-top:30px; background:var(--primary); color:#fff; padding:15px 32px; border-radius:40px; font-weight:600;}
+
+  /* ---- footer ---- */
+  footer{ background:#141316; color:#cfcfd2; padding:80px 0 30px; }
+  .foot-grid{ display:grid; grid-template-columns:1fr 1fr 1fr 1.2fr; gap:36px; }
+  .foot-grid h6{ color:#fff; font-size:0.82rem; font-weight:600; margin-bottom:16px; }
+  .foot-grid a, .foot-grid p{ font-size:0.88rem; margin-bottom:10px; display:block; color:#a9a8ad; }
+  .foot-grid a:hover{ color:#fff; }
+  .social-row{ display:flex; gap:14px; margin-top:6px; }
+  .social-row a{ width:34px; height:34px; border-radius:50%; border:1px solid #333; display:flex; align-items:center; justify-content:center; font-size:0.85rem; }
+  .foot-bottom{ margin-top:60px; padding-top:20px; border-top:1px solid #2a2a2e; font-size:0.78rem; color:#7a7a80; text-align:center;}
+  @media(max-width:820px){ .foot-grid{grid-template-columns:1fr 1fr;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#"><img src="https://xamdigital.com/wp-content/uploads/2025/12/Xam-Logo-03-scaled.png" alt="XAM DIGITAL"></a>
+      <div class="navlinks">
+        <a href="#" class="active">HOME</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing Plan</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#">About Us</a>
+        <a href="#news">News</a>
+      </div>
+      <a class="navcta" href="https://wa.me/923394042101">Let Connect now</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:0;">
+  <div class="slides" id="slides">
+    <div class="slide active" data-i="0">
+      <div class="bgimg"><img src="https://xamdigital.com/wp-content/uploads/2022/08/114.jpg" alt=""></div>
+      <div class="slide-content">
+        <h3>WE Design that</h3>
+        <h1>convert</h1>
+        <a class="slide-btn" href="#contact">Work with us →</a>
+      </div>
+    </div>
+    <div class="slide" data-i="1">
+      <div class="bgimg"><img src="https://xamdigital.com/wp-content/uploads/2022/08/1802.jpg" alt=""></div>
+      <div class="slide-content">
+        <h3>We run ads that</h3>
+        <h1>GET results</h1>
+        <a class="slide-btn" href="#contact">Hire Us →</a>
+      </div>
+    </div>
+    <div class="slide" data-i="2">
+      <div class="bgimg"><img src="https://xamdigital.com/wp-content/uploads/2022/08/702.jpg" alt=""></div>
+      <div class="slide-content">
+        <h3>We Win Clicks with</h3>
+        <h1>SEO</h1>
+        <a class="slide-btn" href="https://wa.me/923394042101">Let Connect now →</a>
+      </div>
+    </div>
+  </div>
+  <div class="slide-dots" id="dots"></div>
+  <div class="slide-nav">
+    <button id="prevBtn">‹</button>
+    <button id="nextBtn">›</button>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Services</div>
+      <h2 class="sec-title">We Help Businesses with these Services</h2>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card">
+        <img src="https://theme.madsparrow.me/most/wp-content/uploads/2022/10/code-1.svg" alt="">
+        <h4>Advertisement</h4>
+        <p>From Facebook, Instagram, WhatsApp, LinkedIn, Snapchat, and TikTok Ads to Google Ads, SEO, CRO, and automation — we run ads that convert attention into revenue.</p>
+      </div>
+      <div class="svc-card">
+        <img src="https://theme.madsparrow.me/most/wp-content/uploads/2022/10/layer.svg" alt="">
+        <h4>Website Development</h4>
+        <p>From a Shopify store built for eCommerce growth to a custom-coded platform or a WordPress website for flexibility — we build websites that convert visitors into customers.</p>
+      </div>
+      <div class="svc-card">
+        <img src="https://theme.madsparrow.me/most/wp-content/uploads/2022/10/code-2.svg" alt="">
+        <h4>Graphic Designer</h4>
+        <p>From branding, video editing, motion graphics, and image editing to billboards, flyers, and digital ad creatives — we turn ideas into visual experiences that drive results.</p>
+      </div>
+      <div class="svc-card">
+        <img src="https://theme.madsparrow.me/most/wp-content/uploads/2022/10/align-vertically.svg" alt="">
+        <h4>SEO and Content Writing</h4>
+        <p>From Google and Bing to ChatGPT, Gemini, and Perplexity — we design and execute SEO strategies that make sure your brand gets discovered everywhere.</p>
+      </div>
+      <div class="svc-card">
+        <img src="https://theme.madsparrow.me/most/wp-content/uploads/2022/10/camera.svg" alt="">
+        <h4>Funnel Development</h4>
+        <p>From high-converting lead funnels to fully automated sales journeys in GoHighLevel and similar platforms — we build funnels that turn traffic into booked calls.</p>
+      </div>
+      <div class="svc-card">
+        <img src="https://theme.madsparrow.me/most/wp-content/uploads/2022/10/video-play.svg" alt="">
+        <h4>Automation</h4>
+        <p>From scattered apps and spreadsheets to a fully connected n8n automation stack — we build workflows that turn repetitive tasks into an always-on growth engine.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--soft);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Projects</div>
+      <h2 class="sec-title">Examples of Our Proven Track Record</h2>
+    </div>
+    <div class="project-card">
+      <img src="https://xamdigital.com/wp-content/uploads/2022/08/Gemini_Generated_Image_27c1l727c1l727c1-removebg-preview.png" alt="Hiwood Furniture">
+      <div class="project-info">
+        <h3>Hiwood Furniture</h3>
+        <div class="cat">Creative</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">Reviews of Our Clients</h2>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <p class="q">"XAM Digital has been incredible to work with. They really understood our brand, Hiwood Furniture, and helped boost our website, traffic, and sales. The team is genuine, supportive, and truly cares about your success. Highly recommend!"</p>
+        <div class="review-meta"><div class="name">Kamran Ahmad Malik</div><div class="role">CEO Hiwood Furniture</div></div>
+      </div>
+      <div class="review-card">
+        <p class="q">"As an e-commerce brand, we were stuck at the same revenue level for months. After hiring XAM Digital, our Meta campaigns were rebuilt from the ground up, our ROAS improved, and we finally had a clear strategy for scaling instead of random experiments."</p>
+        <div class="review-meta"><div class="name">Ayesha Saqib</div><div class="role">CEO Glambyashi</div></div>
+      </div>
+      <div class="review-card">
+        <p class="q">"We'd tried multiple agencies before, but XAM Digital was the first to properly track our funnel and prove which campaigns were really driving revenue, not just clicks."</p>
+        <div class="review-meta"><div class="name">Daniyal Malik</div><div class="role">CEO PowerzSolar</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="background:var(--soft);">
+  <div class="wrap">
+    <div class="price-banner">
+      <div class="sec-eyebrow">Pricing Plans</div>
+      <h2 class="sec-title">Upto 60% OFF – Limited Time Offer</h2>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <h4>Starter Package</h4>
+        <div class="was">Was $649</div>
+        <div class="now">$299 <span>/ Month</span></div>
+        <ul>
+          <li>Ideal for new startups, local shops, new brands, or solo entrepreneurs</li>
+          <li>12 Custom Posts/mo (Facebook & Instagram)</li>
+          <li>Basic Comment & Message Replies</li>
+          <li>Basic Boosted Posts</li>
+          <li>Monthly Performance PDF Report</li>
+          <li class="off">Meta Ads Management</li>
+          <li class="off">Custom Landing Page Creation</li>
+          <li class="off">Dedicated Account Manager</li>
+        </ul>
+        <a class="go" href="#contact">Let Starts</a>
+      </div>
+      <div class="price-card popular">
+        <span class="badge">MOST POPULAR</span>
+        <h4>Growth Package</h4>
+        <div class="was">Was $999</div>
+        <div class="now">$449 <span>/ Month</span></div>
+        <ul>
+          <li>Ideal for brands ready for leads & sales</li>
+          <li>16 Custom Posts + 6 High-Quality Reels</li>
+          <li>Active Community Engagement</li>
+          <li>Premium Custom Visuals & Branding</li>
+          <li>Bi-Weekly Strategy Zoom Call</li>
+          <li>Meta Ads Management (FB & Insta)</li>
+          <li>Lead Generation Forms Setup</li>
+          <li class="off">Multi-Channel Ads (Google + FB)</li>
+        </ul>
+        <a class="go" href="#contact">Book your slot now</a>
+      </div>
+      <div class="price-card">
+        <h4>Business Package</h4>
+        <div class="was">Was $1490</div>
+        <div class="now">$890 <span>/ Month</span></div>
+        <ul>
+          <li>Ideal for established companies needing automation & more sales</li>
+          <li>20 Custom Posts + 10 Premium Reels</li>
+          <li>24/7 VIP Support & Engagement</li>
+          <li>High-End Branding & Ad Creatives</li>
+          <li>Weekly Live Dashboard & Strategy</li>
+          <li>Multi-Channel Ads (FB, IG, Google)</li>
+          <li>Full Chat Funnel Automation (n8n)</li>
+          <li>Dedicated Account Manager</li>
+        </ul>
+        <a class="go" href="#contact">Book your slot now</a>
+      </div>
+      <div class="price-card">
+        <h4>Custom Package</h4>
+        <div class="was">Contact Us</div>
+        <div class="now" style="font-size:1.2rem;">for more details</div>
+        <ul>
+          <li>Tailored Strategy for Your Specific Needs</li>
+          <li>Enterprise-Level Ad Spend Management</li>
+          <li>Full Funnel Automation (n8n & Zapier)</li>
+          <li>Advanced SEO & Technical Audits</li>
+          <li>Dedicated 24/7 Account Manager</li>
+          <li>On-Site Content Shoots (If Local)</li>
+          <li>Build Your Own Service Bundle</li>
+        </ul>
+        <a class="go" href="https://wa.me/923394042101">Whatsapp Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">News</div>
+      <h2 class="sec-title">Latest updates</h2>
+    </div>
+    <div class="news-grid">
+      <div class="news-card">
+        <h3>How to Choose the Best Digital Marketing Agency in Pakistan (Complete Checklist)</h3>
+        <p>Last year, a brand in Islamabad hired a "digital marketing agency" that promised page 1 Google rankings. After 6 months and PKR 400K spent…</p>
+        <a class="more" href="https://xamdigital.com/how-to-choose-the-best-digital-marketing-agency-in-pakistan-complete-checklist/">Learn more →</a>
+      </div>
+      <div class="news-card">
+        <h3>Web Design & Development: How Pakistani Agencies Build High-Converting Websites</h3>
+        <p>Two e-commerce stores launched in Karachi. Both spent PKR 100K on their websites. One got a cheap template site. One hired XAM Digital…</p>
+        <a class="more" href="https://xamdigital.com/web-design-development-how-pakistani-agencies-build-high-converting-websites/">Learn more →</a>
+      </div>
+      <div class="news-card">
+        <h3>Branding & Creative Design: How Top Agencies Build Memorable Pakistani Brands</h3>
+        <p>Two perfume brands launched in Lahore on the same day. Same products. Same price. One had professional branding. One didn't. Six months later?…</p>
+        <a class="more" href="https://xamdigital.com/branding-creative-design-how-top-agencies-build-memorable-pakistani-brands/">Learn more →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="contact">
+  <div class="wrap">
+    <h1>Have a project in mind?</h1>
+    <a class="btn" href="https://xamdigital.com/contact/">Let's Discuss</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="https://xamdigital.com/wp-content/uploads/2025/12/Xam-Logo-05.png" alt="XAM DIGITAL" style="height:36px; margin-bottom:16px;">
+        <p>Best digital marketing agency in Pakistan — SEO, performance marketing, social media, design and web development.</p>
+        <div class="social-row">
+          <a href="https://www.instagram.com/xam.digital/">IG</a>
+          <a href="https://www.facebook.com/xamdigital360">FB</a>
+          <a href="https://www.youtube.com/@xamdigital360">YT</a>
+        </div>
+      </div>
+      <div>
+        <h6>Menu</h6>
+        <a href="#">About Us</a>
+        <a href="#services">Our Services</a>
+        <a href="#news">Blogs</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Our Work</a>
+      </div>
+      <div>
+        <h6>Services</h6>
+        <a href="#services">Paid Ads</a>
+        <a href="#services">Social Media</a>
+        <a href="#services">SEO</a>
+        <a href="#services">Web Development</a>
+        <a href="#">Other Solutions</a>
+      </div>
+      <div>
+        <h6>Contact Us</h6>
+        <p>+92 339 404 2101</p>
+        <p>Office # 2 Eden Avenue Lahore Pakistan</p>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 XAM DIGITAL. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dotsWrap = document.getElementById('dots');
+  let current = 0;
+  slides.forEach((s,i)=>{
+    const d = document.createElement('span');
+    if(i===0) d.classList.add('active');
+    d.addEventListener('click', ()=>goTo(i));
+    dotsWrap.appendChild(d);
+  });
+  const dots = dotsWrap.querySelectorAll('span');
+  function goTo(i){
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (i + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+  document.getElementById('nextBtn').addEventListener('click', ()=>goTo(current+1));
+  document.getElementById('prevBtn').addEventListener('click', ()=>goTo(current-1));
+  setInterval(()=>goTo(current+1), 5000);
+</script>
+
+</body>
+</html>
